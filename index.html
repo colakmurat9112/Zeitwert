@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F7F1E8">
+  <meta name="description" content="Zeitwert – dein privates Budget, gedacht in deiner wertvollen Zeit.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Zeitwert">
+  <title>Zeitwert · für Vanessa</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Aquarell-Hintergrund (reines SVG) -->
+  <svg class="wash" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <filter id="wc" x="-30%" y="-30%" width="160%" height="160%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="3" seed="11" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="38" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="7"/>
+      </filter>
+      <filter id="grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/>
+        <feColorMatrix values="0 0 0 0 0.36  0 0 0 0 0.31  0 0 0 0 0.29  0 0 0 0.07 0"/>
+      </filter>
+    </defs>
+    <g filter="url(#wc)">
+      <ellipse cx="360" cy="70" rx="130" ry="95" fill="#F4D9DF" opacity=".85"/>
+      <ellipse cx="30" cy="300" rx="110" ry="140" fill="#EADBC8" opacity=".7"/>
+      <ellipse cx="340" cy="520" rx="120" ry="100" fill="#F4D9DF" opacity=".55"/>
+      <ellipse cx="80" cy="720" rx="140" ry="90" fill="#E8B4BC" opacity=".35"/>
+      <ellipse cx="230" cy="380" rx="60" ry="50" fill="#EADBC8" opacity=".35"/>
+    </g>
+    <rect width="400" height="800" filter="url(#grain)"/>
+  </svg>
+  <div class="paper" aria-hidden="true"></div>
+
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#F4D9DF"/>
+          <path d="M14 38c6-5 11-5 17 0s11 5 17 0" stroke="#E8B4BC" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <circle cx="32" cy="27" r="11" fill="#FFFCF8" stroke="#5C4F4A" stroke-width="2.5"/>
+          <path d="M32 21v6l4 3" stroke="#D38F9B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="brand-title">Zeitwert</div>
+          <div class="brand-sub" id="brandSub"></div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="chip" id="btnTutorial"><span class="lbl-long" data-i18n="tutorial"></span><span class="lbl-short" data-i18n="tutorial_short"></span></button>
+        <button class="chip" id="btnLang" aria-label="Sprache / Dil">DE</button>
+        <button class="icon-btn" id="btnSettings" aria-label="Einstellungen">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="view" class="view"></main>
+
+    <nav class="tabbar" id="tabbar">
+      <button data-tab="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>
+        <span data-i18n="tab_home"></span>
+      </button>
+      <button data-tab="budget">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M7 6V4h10v2"/><circle cx="16.5" cy="15" r="1.3"/></svg>
+        <span data-i18n="tab_budget"></span>
+      </button>
+      <button data-tab="pots">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h6v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M14 6h6v13a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z"/><path d="M4 14h6M14 12h6"/></svg>
+        <span data-i18n="tab_pots"></span>
+      </button>
+      <button data-tab="freedom">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="4"/><path d="M12 2v1.5M4.9 4.9l1 1M19.1 4.9l-1 1M2 18c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5-1"/><path d="M2 21.5c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5-1"/></svg>
+        <span data-i18n="tab_freedom"></span>
+      </button>
+      <button data-tab="test">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12"/><path d="M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></svg>
+        <span data-i18n="tab_test"></span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="wizard" class="overlay" hidden></div>
+  <div id="settings" class="overlay" hidden></div>
+  <div id="modal" class="modal" hidden></div>
+  <div id="lock" class="lock" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Delfin-Übergang -->
+  <div id="dolphin" class="dolphin-layer" aria-hidden="true">
+    <div class="drops d1"><i></i><i></i><i></i></div>
+    <div class="drops d2"><i></i><i></i><i></i></div>
+    <div class="dx"><div class="dy"><div class="dr">
+      <svg viewBox="0 0 122 64" width="120" height="63">
+        <defs>
+          <linearGradient id="dg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#A9C3D3"/><stop offset="1" stop-color="#8FAFC3"/>
+          </linearGradient>
+        </defs>
+        <path d="M56 19 C54 12 50 8 44 5 C48 11 48 16 47 21 Z" fill="#8FAFC3"/>
+        <path d="M26 40 C18 38 12 32 6 26 C10 34 12 38 14 40 C12 42 9 48 6 55 C13 50 19 45 26 42 Z" fill="#8FAFC3"/>
+        <path d="M22 38 C34 26 52 17 72 17 C86 17 96 21 103 27 C108 30 113 31 117 33 C115 36 108 37 102 37 C94 44 80 48 62 47 C46 46 34 44 24 42 Z" fill="url(#dg)"/>
+        <path d="M102 37 C94 44 80 48 62 47 C50 46 40 44 32 42 C46 41 62 41 76 39 C88 37 96 36 102 37 Z" fill="#EAF2F6"/>
+        <path d="M74 45 C72 51 68 55 62 58 C64 52 64 49 66 46 Z" fill="#8FAFC3"/>
+        <circle cx="97" cy="28" r="1.8" fill="#3E4A52"/>
+        <path d="M104 34 Q108 35.5 112 34" stroke="#5C6B74" stroke-width="1" fill="none" stroke-linecap="round"/>
+        <ellipse cx="94" cy="32" rx="3" ry="1.6" fill="#F4C6CE" opacity=".8"/>
+      </svg>
+    </div></div></div>
+    <div class="waves">
+      <svg class="w2" viewBox="0 0 1200 130" preserveAspectRatio="none"><path d="M0 50 Q75 78 150 50 T300 50 T450 50 T600 50 T750 50 T900 50 T1050 50 T1200 50 V130 H0Z" fill="#F4D9DF"/></svg>
+      <svg class="w1" viewBox="0 0 1200 130" preserveAspectRatio="none"><path d="M0 72 Q75 44 150 72 T300 72 T450 72 T600 72 T750 72 T900 72 T1050 72 T1200 72 V130 H0Z" fill="#E8B4BC"/></svg>
+    </div>
+  </div>
+
+  <noscript><p style="padding:24px">Bitte JavaScript aktivieren.</p></noscript>
+  <script src="app.js" defer></script>
+</body>
+</html>
